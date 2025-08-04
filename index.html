@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Huella Creativa - Innovación con Clase</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for focus, if needed, though Tailwind handles most */
+        input:focus, textarea:focus {
+            outline: none;
+        }
+        /* Hide scrollbar for aesthetic, if desired */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Animation for welcome message */
+        @keyframes fadeInScaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-fadeInScaleUp {
+            animation: fadeInScaleUp 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100 p-4 sm:p-8 flex flex-col items-center">
+
+    <div id="main-container" class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl p-6 sm:p-10 mb-6 border border-gray-100 relative overflow-hidden">
+        <!-- Decorative Brushstroke Pattern -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none z-0">
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="pattern-pincelazos" x="0" y="0" width="400" height="400" patternUnits="userSpaceOnUse">
+                <!-- Gradients for vibrant colors -->
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" /> <!-- Gold -->
+                  <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:1" /> <!-- DarkOrange -->
+                </linearGradient>
+                <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#00FF00;stop-opacity:1" /> <!-- Lime -->
+                  <stop offset="100%" style="stop-color:#32CD32;stop-opacity:1" /> <!-- LimeGreen -->
+                </linearGradient>
+                <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#8A2BE2;stop-opacity:1" /> <!-- BlueViolet -->
+                  <stop offset="100%" style="stop-color:#9370DB;stop-opacity:1" /> <!-- MediumPurple -->
+                </linearGradient>
+                <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#FF69B4;stop-opacity:1" /> <!-- HotPink -->
+                  <stop offset="100%" style="stop-color:#FF1493;stop-opacity:1" /> <!-- DeepPink -->
+                </linearGradient>
+                <linearGradient id="grad5" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#1E90FF;stop-opacity:1" /> <!-- DodgerBlue -->
+                  <stop offset="100%" style="stop-color:#4169E1;stop-opacity:1" /> <!-- RoyalBlue -->
+                </linearGradient>
+
+                <!-- Finer Brushstroke shapes using paths and rectangles -->
+                <!-- Adjusted dimensions and Q points for thinner strokes -->
+                <rect x="10" y="10" width="80" height="20" rx="10" ry="10" fill="url(#grad1)" opacity="0.6" transform="rotate(15 50 20)"/>
+                <path d="M150 50 Q 160 40, 180 45 T 200 60 Q 190 70, 170 65 T 150 50 Z" fill="url(#grad2)" opacity="0.6" transform="rotate(-20 175 55) scale(0.7)"/>
+                <rect x="50" y="120" width="100" height="30" rx="15" ry="15" fill="url(#grad3)" opacity="0.6" transform="rotate(30 100 135)"/>
+                <path d="M20 200 Q 30 190, 50 195 T 70 210 Q 60 220, 40 215 T 20 200 Z" fill="url(#grad4)" opacity="0.6" transform="rotate(-5 45 205) scale(0.8)"/>
+                <rect x="180" y="180" width="60" height="20" rx="10" ry="10" fill="url(#grad5)" opacity="0.6" transform="rotate(45 210 190)"/>
+                <path d="M100 250 Q 110 240, 130 245 T 150 260 Q 140 270, 120 265 T 100 250 Z" fill="url(#grad1)" opacity="0.6" transform="rotate(10 125 255) scale(0.6)"/>
+                <rect x="250" y="30" width="70" height="25" rx="12.5" ry="12.5" fill="url(#grad2)" opacity="0.6" transform="rotate(20 285 42.5)"/>
+                <path d="M300 100 Q 310 90, 330 95 T 350 110 Q 340 120, 320 115 T 300 100 Z" fill="url(#grad3)" opacity="0.6" transform="rotate(-15 325 105) scale(0.7)"/>
+              </pattern>
+            </defs>
+            <rect x="0" y="0" width="100%" height="100%" fill="url(#pattern-pincelazos)" />
+          </svg>
+        </div>
+
+        <div class="relative z-10">
+            <div class="flex justify-center space-x-4 mb-8">
+                <button id="create-profile-btn" class="px-8 py-3 rounded-full font-bold text-lg transition duration-300 ease-in-out transform hover:scale-105 bg-gradient-to-r from-green-500 to-blue-600 text-white shadow-lg">
+                    Crear Perfil
+                </button>
+                <button id="view-profiles-btn" class="px-8 py-3 rounded-full font-bold text-lg transition duration-300 ease-in-out transform hover:scale-105 bg-gray-200 text-gray-700 hover:bg-gray-300">
+                    Ver Fichas
+                </button>
+            </div>
+
+            <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6 shadow-sm" role="alert">
+                <strong class="font-bold">Error:</strong>
+                <span class="block sm:inline" id="error-text"></span>
+            </div>
+
+            <!-- Form Section -->
+            <div id="form-section">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-800 mb-10 text-center leading-tight">
+                    Mi Huella Creativa <br/> <span class="gradient-text bg-gradient-to-r from-purple-500 to-pink-500">Crea tu Perfil</span>
+                    <div class="mt-4 text-2xl font-semibold text-gray-600">
+                        <span class="gradient-text bg-gradient-to-r from-teal-400 to-cyan-500">Innovación con Clase</span>
+                    </div>
+                </h1>
+                <form id="profile-form" class="space-y-8">
+                    <!-- Banner Section -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-blue-500" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-4 3 3 5-5V5h-2v.586l-3 3-2-2-4 4zM10 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                            </svg>
+                            Banner de Perfil
+                        </h2>
+                        <div id="banner-preview-area" class="relative bg-gradient-to-r from-green-400 to-blue-500 h-40 rounded-2xl flex items-center justify-center overflow-hidden shadow-xl group mb-4"
+                             style="background-size: cover; background-position: center;">
+                            <!-- Image preview will appear here -->
+                            <span id="banner-preview-text" class="text-white text-xl font-semibold">Previsualización del Banner</span>
+                        </div>
+                        <label for="banner-image-url" class="block text-sm font-medium text-gray-700 mb-2">
+                            URL de la Imagen del Banner
+                        </label>
+                        <input type="url" id="banner-image-url" name="bannerImageUrl" placeholder="Pega aquí la URL de tu imagen (ej. https://ejemplo.com/imagen.jpg)"
+                               class="w-full p-3 border-b-2 border-gray-300 rounded-md focus:border-blue-500 focus:outline-none transition-colors duration-200">
+                    </div>
+
+                    <!-- Personal Details Section -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Datos Personales
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Nombre Completo
+                                </label>
+                                <input type="text" id="name" name="name" placeholder="Tu nombre y apellido"
+                                       class="w-full p-3 border-b-2 border-gray-300 rounded-md focus:border-blue-500 focus:outline-none transition-colors duration-200" required>
+                            </div>
+                            <div>
+                                <label for="role" class="block text-sm font-medium text-gray-700 mb-2">
+                                    Cargo o Rol
+                                </label>
+                                <input type="text" id="role" name="role" placeholder="Ej: Diseñador UX, Desarrollador Frontend"
+                                       class="w-full p-3 border-b-2 border-gray-300 rounded-md focus:border-blue-500 focus:outline-none transition-colors duration-200" required>
+                            </div>
+                            <div>
+                                <label for="linkedin" class="block text-sm font-medium text-gray-700 mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="inline-block mr-1 text-blue-500 h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07L12 2"></path>
+                                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07L12 22"></path>
+                                    </svg>
+                                    Usuario LinkedIn
+                                </label>
+                                <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/tu-usuario"
+                                       class="w-full p-3 border-b-2 border-gray-300 rounded-md focus:border-blue-500 focus:outline-none transition-colors duration-200">
+                            </div>
+                            <div>
+                                <label for="website" class="block text-sm font-medium text-gray-700 mb-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="inline-block mr-1 text-blue-500 h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07L12 2"></path>
+                                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07L12 22"></path>
+                                    </svg>
+                                    Sitio Web (Opcional)
+                                </label>
+                                <input type="url" id="website" name="website" placeholder="https://tu-sitio-web.com"
+                                       class="w-full p-3 border-b-2 border-gray-300 rounded-md focus:border-blue-500 focus:outline-none transition-colors duration-200">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New field: Frase que me define -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-purple-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 21c3 0 7-1 7-8V5c0-1.25-2-2-7-2"></path>
+                                <path d="M12 21c3 0 7-1 7-8V5c0-1.25-2-2-7-2"></path>
+                            </svg>
+                            Frase que me define
+                        </h2>
+                        <textarea id="definingPhrase" name="definingPhrase" rows="2" placeholder="Una frase corta y memorable que te represente."
+                                  class="w-full p-3 border-b-2 border-gray-300 rounded-md focus:border-purple-500 focus:outline-none transition-colors duration-200 resize-y"></textarea>
+                    </div>
+
+                    <!-- About Me Section -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M12 16v-4"></path>
+                                <path d="M12 8h.01"></path>
+                            </svg>
+                            Sobre mí
+                        </h2>
+                        <textarea id="about" name="about" rows="4" placeholder="Cuéntanos un poco sobre ti, tus intereses y lo que esperas del taller."
+                                  class="w-full p-3 border-b-2 border-gray-300 rounded-md focus:border-green-500 focus:outline-none transition-colors duration-200 resize-y" required></textarea>
+                    </div>
+
+                    <!-- Experience Section -->
+                    <div class="bg-white rounded-2xl shadow-lg p-6 sm:p-8 border border-gray-100">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-3 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                            Experiencia
+                        </h2>
+                        <textarea id="experience" name="experience" rows="6" placeholder="Describe tu experiencia relevante, proyectos o habilidades clave."
+                                  class="w-full p-3 border-b-2 border-gray-300 rounded-md focus:border-orange-500 focus:outline-none transition-colors duration-200 resize-y" required></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="flex justify-center pt-4">
+                        <button type="submit" id="submit-btn" class="px-10 py-4 bg-gradient-to-r from-blue-600 to-purple-700 text-white font-bold text-xl rounded-full shadow-xl hover:shadow-2xl hover:from-blue-700 hover:to-purple-800 focus:outline-none focus:ring-4 focus:ring-blue-300 focus:ring-offset-2 transition duration-300 ease-in-out transform hover:scale-105">
+                            Guardar Perfil
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Profiles List Section -->
+            <div id="profiles-list-section" class="hidden">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-800 mb-10 text-center leading-tight">
+                    <span class="gradient-text bg-gradient-to-r from-purple-500 to-pink-500">Fichas</span> de Participantes
+                    <div class="mt-4 text-2xl font-semibold text-gray-600">
+                        <span class="gradient-text bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-500">Innovación con Clase</span>
+                    </div>
+                </h1>
+                <p class="text-gray-600 text-center mb-8 text-lg">
+                    ID de Usuario actual: <span class="font-bold text-green-700" id="current-user-id">Cargando...</span>
+                </p>
+                <div id="profiles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Profile cards will be rendered here -->
+                </div>
+                <p id="no-profiles-message" class="hidden text-center text-gray-500 text-lg mt-8">No hay perfiles disponibles aún. ¡Sé el primero en crear uno!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        // Firebase Security Rules for Firestore (to be applied in Firebase Console -> Firestore Database -> Rules)
+        // Allow authenticated users to read and write to the public profiles collection
+        /*
+        rules_version = '2';
+        service cloud.firestore {
+          match /databases/{database}/documents {
+            // Permite leer y escribir a cualquier usuario autenticado en la colección 'profiles'
+            // dentro de la ruta pública de tu aplicación.
+            match /artifacts/{appId}/public/data/profiles/{document=**} {
+              allow read, write: if request.auth != null;
+            }
+          }
+        }
+        */
+
+        // IMPORTANT: Since we are no longer using Firebase Storage for image uploads,
+        // you do NOT need to set up Storage rules for this version of the app.
+        // If you still have Storage rules from previous versions, they won't cause issues
+        // but are no longer strictly necessary for this specific image handling method.
+
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, doc, deleteDoc, updateDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Your web app's Firebase configuration (provided by the user)
+        const firebaseConfig = {
+            apiKey: "AIzaSyB6YFROtOfYIDt9zXlgvPXfUb7VCBbRZ70",
+            authDomain: "innovacion-d0139.firebaseapp.com",
+            projectId: "innovacion-d0139",
+            storageBucket: "innovacion-d0139.firebasestorage.app",
+            messagingSenderId: "561698223902",
+            appId: "1:561698223902:web:8e8a7e44cbf4a013993b0f",
+            measurementId: "G-LQ03CF3KN2"
+        };
+
+        // Set appId for Firestore collection path directly from firebaseConfig.projectId
+        let appId = firebaseConfig.projectId;
+
+        // Initialize Firebase App
+        let app;
+        let db;
+        let auth;
+        let firebaseInitialized = false; // Flag to track if Firebase was successfully initialized
+
+        if (firebaseConfig.apiKey && firebaseConfig.projectId) {
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                firebaseInitialized = true;
+                console.log("Firebase inicializado exitosamente con Project ID:", firebaseConfig.projectId);
+            } catch (initError) {
+                console.error("Error al inicializar Firebase:", initError);
+            }
+        } else {
+            console.error("Inicialización de Firebase omitida debido a la falta de configuración esencial (apiKey o projectId).");
+        }
+
+
+        // --- Global State Variables ---
+        let currentUserId = null;
+        let isAuthReady = false;
+        let profilesData = []; // To store fetched profiles
+
+        // --- DOM Elements (initialized after DOMContentLoaded) ---
+        let createProfileBtn;
+        let viewProfilesBtn;
+        let formSection;
+        let profilesListSection;
+        let profileForm;
+        let bannerPreviewArea;
+        let submitBtn;
+        let profilesGrid;
+        let noProfilesMessage;
+        let currentUserIdDisplay;
+        let errorMessageDiv;
+        let errorTextSpan;
+        let bannerImageUrlInput;
+        let bannerPreviewText; // This is the span for "Previsualización del Banner"
+
+
+        // --- Helper Functions ---
+
+        /**
+         * Displays a custom modal message with a title and body.
+         * @param {string} title - The title of the message.
+         * @param {string} message - The body message.
+         */
+        function showMessage(title, message) {
+            const messageBox = document.createElement('div');
+            messageBox.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            messageBox.innerHTML = `
+                <div class="bg-white p-8 rounded-xl shadow-2xl text-center animate-fadeInScaleUp max-w-sm mx-4">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">${title}</h3>
+                    <p class="text-lg text-gray-700 mb-6">${message}</p>
+                    <button id="closeMessageBox" class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-full hover:bg-blue-700 transition duration-300 ease-in-out transform hover:scale-105">Cerrar</button>
+                </div>
+            `;
+            document.body.appendChild(messageBox);
+            document.getElementById('closeMessageBox').onclick = () => {
+                document.body.removeChild(messageBox);
+            };
+        }
+
+        function showConfirmation(message) {
+            return new Promise((resolve) => {
+                const confirmationBox = document.createElement('div');
+                confirmationBox.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+                confirmationBox.innerHTML = `
+                    <div class="bg-white p-6 rounded-lg shadow-xl text-center">
+                        <p class="text-lg font-semibold mb-4">${message}</p>
+                        <div class="flex justify-center space-x-4">
+                            <button id="confirmBtn" class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700">Sí, Borrar</button>
+                            <button id="cancelBtn" class="px-4 py-2 bg-gray-300 text-gray-800 rounded-md hover:bg-gray-400">Cancelar</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(confirmationBox);
+
+                document.getElementById('confirmBtn').onclick = () => {
+                    document.body.removeChild(confirmationBox);
+                    resolve(true);
+                };
+                document.getElementById('cancelBtn').onclick = () => {
+                    document.body.removeChild(confirmationBox);
+                    resolve(false);
+                };
+            });
+        }
+
+        function displayError(message) {
+            if (errorTextSpan && errorMessageDiv) {
+                errorTextSpan.textContent = message;
+                errorMessageDiv.classList.remove('hidden');
+                setTimeout(() => {
+                    errorMessageDiv.classList.add('hidden');
+                }, 5000); // Hide after 5 seconds
+            } else {
+                console.error("Error: displayError called before DOM elements are initialized.", message);
+            }
+        }
+
+        // --- Firebase Authentication ---
+        function setupFirebaseAndAuth() {
+            if (!firebaseInitialized) {
+                displayError("Firebase no pudo inicializarse. Revisa la configuración de tu proyecto.");
+                currentUserIdDisplay.textContent = "No disponible (Firebase no inicializado)";
+                return;
+            }
+
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    currentUserId = user.uid;
+                    currentUserIdDisplay.textContent = currentUserId;
+                    console.log("Usuario autenticado:", currentUserId); // Debugging
+                } else {
+                    console.log("Usuario no autenticado. Intentando autenticación anónima."); // Debugging
+                    try {
+                        // Prioritize anonymous sign-in as it's sufficient for this app and more robust
+                        await signInAnonymously(auth);
+                    } catch (authError) {
+                        console.error("Error durante la autenticación anónima de Firebase:", authError);
+                        displayError("Error al autenticar: " + authError.message);
+                    }
+                }
+                isAuthReady = true;
+                try {
+                    listenToProfiles();
+                } catch (listenError) {
+                    console.error("Error al iniciar el listener de perfiles:", listenError);
+                    displayError("Error al iniciar la carga de perfiles: " + listenError.message);
+                }
+            });
+        }
+
+
+        // --- Firestore Operations ---
+
+        function listenToProfiles() {
+            if (!isAuthReady || !currentUserId || !firebaseInitialized) {
+                console.warn("Saltando listenToProfiles: Autenticación no lista, userId faltante, o Firebase no inicializado.");
+                return;
+            }
+            console.log("Escuchando perfiles en Firestore para appId:", appId, "y userId:", currentUserId); // Debugging improved
+
+            const profilesCollectionRef = collection(db, `artifacts/${appId}/public/data/profiles`);
+            const q = query(profilesCollectionRef);
+
+            onSnapshot(q, (snapshot) => {
+                const fetchedProfiles = [];
+                snapshot.forEach((doc) => {
+                    fetchedProfiles.push({ id: doc.id, ...doc.data() });
+                });
+                fetchedProfiles.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                profilesData = fetchedProfiles; // Update global state
+                renderProfiles(); // Re-render profiles
+                console.log("Perfiles actualizados desde Firestore:", profilesData); // Debugging
+            }, (snapshotError) => {
+                console.error("Error al obtener perfiles de Firestore:", snapshotError);
+                displayError("Error al cargar perfiles: " + snapshotError.message);
+            });
+        }
+
+        async function addProfile(profileData) {
+            if (!currentUserId || !firebaseInitialized) {
+                displayError("No se pudo guardar el perfil. Usuario no autenticado o Firebase no inicializado.");
+                return;
+            }
+            console.log("Intentando guardar perfil. currentUserId:", currentUserId, "appId:", appId); // Debugging
+
+            submitBtn.textContent = 'Guardando...';
+            submitBtn.disabled = true;
+            errorMessageDiv.classList.add('hidden');
+
+            try {
+                const profilesCollectionRef = collection(db, `artifacts/${appId}/public/data/profiles`);
+                await addDoc(profilesCollectionRef, {
+                    ...profileData,
+                    userId: currentUserId,
+                    createdAt: new Date().toISOString(),
+                    likes: 0,
+                    likedBy: [],
+                });
+                // Show welcome message after successful save
+                showMessage(
+                    '¡Bienvenido a la Clase de Innovación!',
+                    'Tu perfil ha sido guardado exitosamente. ¡Estamos emocionados de ver tus ideas! Explora las fichas de otros participantes y conecta.'
+                );
+                resetForm();
+                switchView('list'); // Switch to list view after saving
+            } catch (submitError) {
+                console.error("Error al guardar el perfil en Firestore:", submitError);
+                displayError("Error al guardar el perfil: " + submitError.message);
+            } finally {
+                submitBtn.textContent = 'Guardar Perfil';
+                submitBtn.disabled = false;
+            }
+        }
+
+        async function deleteProfile(profileId) {
+            if (!firebaseInitialized) {
+                displayError("Firebase no está inicializado. No se puede borrar el perfil.");
+                return;
+            }
+            console.log("Intentando borrar perfil con ID:", profileId, "currentUserId:", currentUserId, "appId:", appId); // Debugging
+            const confirmed = await showConfirmation('¿Estás seguro de que quieres borrar esta ficha?');
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+                const profileDocRef = doc(db, `artifacts/${appId}/public/data/profiles`, profileId);
+                await deleteDoc(profileDocRef);
+                showMessage('Ficha borrada', 'La ficha ha sido eliminada exitosamente.'); // Updated message
+            } catch (deleteError) {
+                console.error("Error al borrar el perfil:", deleteError);
+                displayError("Error al borrar la ficha: " + deleteError.message);
+            }
+        }
+
+        async function likeProfile(profileId, likedBy) {
+            if (!currentUserId || !firebaseInitialized) {
+                showMessage('Error de autenticación', 'Debes estar autenticado y Firebase inicializado para dar "Me gusta".'); // Updated message
+                return;
+            }
+            console.log("Intentando dar like a perfil con ID:", profileId, "currentUserId:", currentUserId, "appId:", appId); // Debugging
+
+            const profileDocRef = doc(db, `artifacts/${appId}/public/data/profiles`, profileId);
+            const hasLiked = likedBy && likedBy.includes(currentUserId);
+
+            try {
+                if (hasLiked) {
+                    await updateDoc(profileDocRef, {
+                        likes: (likedBy ? likedBy.length : 0) - 1,
+                        likedBy: arrayRemove(currentUserId),
+                    });
+                } else {
+                    await updateDoc(profileDocRef, {
+                        likes: (likedBy ? likedBy.length : 0) + 1,
+                        likedBy: arrayUnion(currentUserId),
+                    });
+                }
+            } catch (likeError) {
+                console.error("Error al actualizar 'Me gusta':", likeError);
+                displayError("Error al dar 'Me gusta': " + likeError.message);
+            }
+        }
+
+        // --- UI Rendering ---
+
+        function renderProfiles() {
+            profilesGrid.innerHTML = ''; // Clear existing profiles
+            console.log('Renderizando perfiles. Datos:', profilesData); // Debugging: Check data before rendering
+
+            if (profilesData.length === 0) {
+                noProfilesMessage.classList.remove('hidden');
+            } else {
+                noProfilesMessage.classList.add('hidden');
+                profilesData.forEach(profile => {
+                    const profileCard = document.createElement('div');
+                    profileCard.className = 'bg-white rounded-xl shadow-md p-6 border border-gray-200 flex flex-col items-center text-center relative';
+
+                    // Use profile.bannerImage as the URL directly
+                    const bannerHtml = profile.bannerImage
+                        ? `<div class="w-full h-24 rounded-lg mb-4 bg-gray-200" style="background-image: url(${profile.bannerImage}); background-size: cover; background-position: center;"></div>`
+                        : `<div class="w-full h-24 rounded-lg bg-gradient-to-r from-green-400 to-blue-500 flex items-center justify-center text-white text-xl font-semibold mb-4"></div>`; // Empty div if no image
+
+                    const hasLiked = profile.likedBy && profile.likedBy.includes(currentUserId);
+                    const likesCount = profile.likes || 0;
+
+                    profileCard.innerHTML = `
+                        ${bannerHtml}
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">${profile.name || 'Nombre Desconocido'}</h3>
+                        <p class="text-md text-gray-600 mb-1">${profile.role || 'Rol Desconocido'}</p>
+                        ${profile.linkedin ? `<a href="${profile.linkedin}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline text-sm mb-1">LinkedIn</a>` : ''}
+                        ${profile.website ? `<a href="${profile.website}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline text-sm mb-4">Sitio Web</a>` : ''}
+                        <div class="text-left w-full">
+                            <p class="text-gray-700 text-sm mb-2">
+                                <span class="font-semibold">Frase que me define:</span> ${profile.definingPhrase || 'No hay frase definida.'}
+                            </p>
+                            <p class="text-gray-700 text-sm mb-2">
+                                <span class="font-semibold">Sobre mí:</span> ${profile.about || 'No hay descripción.'}
+                            </p>
+                            <p class="text-gray-700 text-sm">
+                                <span class="font-semibold">Experiencia:</span> ${profile.experience || 'No hay experiencia.'}
+                            </p>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4">ID de Usuario: ${profile.userId}</p>
+
+                        ${currentUserId === profile.userId ? `
+                        <button data-id="${profile.id}" class="delete-btn absolute top-2 right-2 p-2 bg-red-500 text-white rounded-full shadow-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2" title="Borrar esta ficha">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm6 0a1 1 0 11-2 0v6a1 1 0 112 0V8z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                        ` : ''}
+
+                        <button data-id="${profile.id}" class="like-btn mt-4 px-4 py-2 rounded-full shadow-md flex items-center justify-center transition-all duration-300 ease-in-out ${
+                            hasLiked ? 'bg-red-100 text-red-600 hover:bg-red-200' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                        }" title="${hasLiked ? 'Quitar Me gusta' : 'Me gusta'}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 ${hasLiked ? 'text-red-500' : 'text-gray-400'}" viewBox="0 0 20 20" fill="${hasLiked ? 'currentColor' : 'none'}" stroke="${hasLiked ? 'none' : 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
+                            </svg>
+                            <span>${likesCount}</span>
+                        </button>
+                    `;
+                    profilesGrid.appendChild(profileCard);
+                });
+
+                // Attach event listeners to newly created buttons
+                document.querySelectorAll('.delete-btn').forEach(button => {
+                    button.onclick = () => deleteProfile(button.dataset.id);
+                });
+                document.querySelectorAll('.like-btn').forEach(button => {
+                    button.onclick = () => {
+                        const profileId = button.dataset.id;
+                        const profile = profilesData.find(p => p.id === profileId);
+                        if (profile) {
+                            likeProfile(profile.id, profile.likedBy);
+                        }
+                    };
+                });
+            }
+        }
+
+        // --- UI Logic ---
+
+        function switchView(mode) {
+            if (mode === 'form') {
+                formSection.classList.remove('hidden');
+                profilesListSection.classList.add('hidden');
+                createProfileBtn.classList.add('bg-gradient-to-r', 'from-green-500', 'to-blue-600', 'text-white', 'shadow-lg');
+                createProfileBtn.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+                viewProfilesBtn.classList.remove('bg-gradient-to-r', 'from-green-500', 'to-blue-600', 'text-white', 'shadow-lg');
+                viewProfilesBtn.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+            } else {
+                formSection.classList.add('hidden');
+                profilesListSection.classList.remove('hidden');
+                viewProfilesBtn.classList.add('bg-gradient-to-r', 'from-green-500', 'to-blue-600', 'text-white', 'shadow-lg');
+                viewProfilesBtn.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+                createProfileBtn.classList.remove('bg-gradient-to-r', 'from-green-500', 'to-blue-600', 'text-white', 'shadow-lg');
+                createProfileBtn.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+                renderProfiles(); // Ensure profiles are rendered when switching to list view
+            }
+        }
+
+        function resetForm() {
+            profileForm.reset(); // Resets all form fields
+            bannerPreviewArea.style.backgroundImage = 'none'; // Clear banner image
+            bannerPreviewText.textContent = 'Previsualización del Banner'; // Reset preview text
+            bannerPreviewText.classList.remove('hidden'); // Show preview text
+            bannerImageUrlInput.value = ''; // Clear URL input
+        }
+
+        // --- Event Listeners ---
+
+        // Defer all DOM-related event listeners until DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Re-initialize DOM elements here as they are now guaranteed to exist
+            createProfileBtn = document.getElementById('create-profile-btn');
+            viewProfilesBtn = document.getElementById('view-profiles-btn');
+            formSection = document.getElementById('form-section');
+            profilesListSection = document.getElementById('profiles-list-section');
+            profileForm = document.getElementById('profile-form');
+            bannerPreviewArea = document.getElementById('banner-preview-area');
+            submitBtn = document.getElementById('submit-btn');
+            profilesGrid = document.getElementById('profiles-grid');
+            noProfilesMessage = document.getElementById('no-profiles-message');
+            currentUserIdDisplay = document.getElementById('current-user-id');
+            errorMessageDiv = document.getElementById('error-message');
+            errorTextSpan = document.getElementById('error-text');
+            bannerImageUrlInput = document.getElementById('banner-image-url');
+            bannerPreviewText = document.getElementById('banner-preview-text');
+
+            // Now attach listeners
+            createProfileBtn.addEventListener('click', () => switchView('form'));
+            viewProfilesBtn.addEventListener('click', () => switchView('list'));
+
+            // Event listener for URL input change (now also hides/shows the input field)
+            bannerImageUrlInput.addEventListener('input', (e) => {
+                const imageUrl = e.target.value;
+                if (imageUrl) {
+                    bannerPreviewArea.style.backgroundImage = `url(${imageUrl})`;
+                    bannerPreviewText.classList.add('hidden'); // Hide default text when image is present
+                    bannerImageUrlInput.classList.add('hidden'); // Hide the input field
+                } else {
+                    bannerPreviewArea.style.backgroundImage = 'none';
+                    bannerPreviewText.classList.remove('hidden'); // Show default text when no image
+                    bannerImageUrlInput.classList.remove('hidden'); // Show the input field
+                }
+            });
+
+            profileForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                console.log('Formulario enviado.');
+                const formData = {
+                    name: document.getElementById('name').value,
+                    role: document.getElementById('role').value,
+                    linkedin: document.getElementById('linkedin').value,
+                    website: document.getElementById('website').value,
+                    definingPhrase: document.getElementById('definingPhrase').value,
+                    about: document.getElementById('about').value,
+                    experience: document.getElementById('experience').value,
+                    bannerImage: bannerImageUrlInput.value || null,
+                };
+                await addProfile(formData);
+            });
+
+            // Initial view after DOM is ready and elements are assigned
+            switchView('form');
+            setupFirebaseAndAuth(); // Call setup for Firebase and Auth after DOM is ready
+        });
+    </script>
+</body>
+</html>
